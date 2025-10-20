@@ -1,0 +1,35 @@
+{% block title %}List of Books{% endblock %}
+
+{% block body %}
+<h1>List of Books</h1>
+
+{% if books is empty %}
+    <p>No Books found</p>
+{% else %}
+<table class="table table-striped">
+    <tr>
+        <th>Title</th>
+        <th>Publication date</th>
+        <th>Published Category</th>
+        <th>Author</th>
+        <th>Actions</th>
+    </tr>
+    {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.publicationDate ? book.publicationDate|date('F j, Y H:i') : '' }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.author.name }}</td>
+            <td>
+                <a href="{{ path('book_edit', {'id': book.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<p>Number of published books : {{ countPublished }}</p>
+<p>Number of unpublished books: {{ countUnpublished }}</p>
+
+<a href="{{ path('book_new') }}" class="btn btn-secondary">Create new</a>
+{% endblock %}

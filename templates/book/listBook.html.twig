@@ -1,0 +1,94 @@
+
+
+{% block title %}List of Books{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    h1 {
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    table {
+        margin: 0 auto;
+        border-collapse: collapse;
+        width: auto;
+    }
+
+    table, th, td {
+        border: 1px solid black;
+    }
+
+    th {
+        font-weight: bold;
+        padding: 8px 12px;
+    }
+
+    td {
+        padding: 8px 12px;
+    }
+
+    .btn {
+        margin: 2px;
+    }
+
+    p {
+        margin: 15px 0;
+        font-weight: normal;
+    }
+
+    figure {
+        font-weight: bold;
+        margin-top: 20px;
+    }
+</style>
+
+<h1>List of Books</h1>
+
+{% if books is empty %}
+    <p>No Books found</p>
+{% else %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Publication date</th>
+            <th>Published</th>
+            <th>Category</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.publicationDate ? book.publicationDate|date('F j, Y H:i') : '' }}</td>
+                <td>{{ book.published ? '1' : '0' }}</td>
+                <td>{{ book.category }}</td>
+                <td>{{ book.author.name }}</td>
+                <td>
+                    <a href="{{ path('book_show', {'id': book.id}) }}" class="btn btn-sm btn-info">Show</a>
+                    <a href="{{ path('book_edit', {'id': book.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{{ path('book_delete', {'id': book.id}) }}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this book?');">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<p>Number of published books : {{ countPublished }}</p>
+<p>Number of unpublished books: {{ countUnpublished }}</p>
+
+<a href="{{ path('book_new') }}" class="btn btn-secondary">Create new</a>
+
+<figure>Figure 3 : Nombre de livres publiés et non publiés</figure>
+
+{% endblock %}
